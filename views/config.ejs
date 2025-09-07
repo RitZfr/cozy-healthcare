@@ -1,0 +1,24 @@
+const mongoose = require('mongoose');
+
+const connect  = mongoose.connect(`mongodb://localhost:27017/health-care`);
+
+connect.then(()=>{
+    console.log("Database connected");
+})
+.catch(()=>{
+    console.log("Database not connected");
+})
+
+const login_schema = mongoose.Schema({
+    name : String,
+    username : String,
+    age : Number,
+    phone : Number,
+    email : String,
+    // bloodgroup : String,
+    password : String 
+})
+
+const connection = mongoose.model('user',login_schema);
+
+module.exports = connection;
