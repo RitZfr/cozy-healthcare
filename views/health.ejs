@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Healthcare - Health Tracking</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <i class="fas fa-heartbeat logo-icon"></i>
+      <h1>Cozy Healthcare</h1>
+    </div>
+    <div class="header-icons">
+      <button class="icon-btn" id="notification-btn"><i class="fas fa-bell"></i></button>
+      <button class="icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+      <button class="icon-btn" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="/" class="nav-item"><i class="fas fa-home nav-icon"></i> Home</a>
+      <a href="/signup" class="nav-item"><i class="fas fa-user-plus nav-icon"></i> Signup/Login</a>
+      <a href="/health" class="nav-item"><i class="fas fa-heartbeat nav-icon"></i> Health Tracking</a>
+      <a href="/reminders" class="nav-item"><i class="fas fa-bell nav-icon"></i> Reminders</a>
+      <a href="/doctors" class="nav-item"><i class="fas fa-user-md nav-icon"></i> Doctors</a>
+      <a href="/emergency" class="nav-item"><i class="fas fa-ambulance nav-icon"></i> Emergency</a>
+      <a href="/contacts" class="nav-item"><i class="fas fa-address-book nav-icon"></i> Contacts</a>
+      <a href="/about" class="nav-item"><i class="fas fa-info-circle nav-icon"></i> About</a>
+      <% if (isLoggedIn) { %>
+         <a href="/logout" class="nav-item"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    <% } %>
+    </nav>
+  </div>
+
+  <div id="overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <section id="health" class="content-section active">
+      <h2 class="section-title">Health Tracking</h2>
+      <p class="section-text">Track your health metrics and monitor your progress over time.</p>
+
+      <!-- Overall Progress -->
+      <div class="progress-card">
+        <h3>Overall Health</h3>
+        <div class="progress-bar-container">
+          <div id="health-bar" class="progress-bar" style="width: 0%;"></div>
+        </div>
+        <span id="health-bar-value">0%</span>
+      </div>
+
+      <!-- Card Grid -->
+      <div class="card-grid">
+        <div class="card" data-tracking="steps">
+          <h3 class="card-title">Step Count</h3>
+          <p class="card-content">Track your daily steps and set goals to stay active.</p>
+        </div>
+        <div class="card" data-tracking="heart">
+          <h3 class="card-title">Heart Rate</h3>
+          <p class="card-content">Monitor your heart rate throughout the day.</p>
+        </div>
+        <div class="card" data-tracking="sleep">
+          <h3 class="card-title">Sleep Quality</h3>
+          <p class="card-content">Track your sleep patterns and improve your rest.</p>
+        </div>
+        <div class="card" data-tracking="water">
+          <h3 class="card-title">Water Intake</h3>
+          <p class="card-content">Log your daily water consumption.</p>
+        </div>
+      </div>
+
+      <!-- Detail Sections -->
+      <section id="steps-detail" class="tracking-detail">
+        <h3>Step Count</h3>
+        <input type="number" id="steps-input" placeholder="Enter steps">
+        <button id="steps-save">Save</button>
+        <p>Saved Steps: <span id="steps-value">0</span></p>
+        <button data-tracking-back>Back</button>
+      </section>
+
+      <section id="heart-detail" class="tracking-detail">
+        <h3>Heart Rate</h3>
+        <input type="number" id="heart-input" placeholder="Enter heart rate">
+        <button id="heart-save">Save</button>
+        <p>Saved Heart Rate: <span id="heart-value">0</span></p>
+        <button data-tracking-back>Back</button>
+      </section>
+
+      <section id="sleep-detail" class="tracking-detail">
+        <h3>Sleep Hours</h3>
+        <input type="number" id="sleep-input" placeholder="Enter sleep hours">
+        <button id="sleep-save">Save</button>
+        <p>Saved Sleep: <span id="sleep-value">0</span></p>
+        <button data-tracking-back>Back</button>
+      </section>
+
+      <section id="water-detail" class="tracking-detail">
+        <h3>Water Intake</h3>
+        <input type="number" id="water-input" placeholder="Enter glasses of water">
+        <button id="water-save">Save</button>
+        <p>Saved Water: <span id="water-value">0</span></p>
+        <button data-tracking-back>Back</button>
+      </section>
+    </section>
+  </main>
+  <!-- window.isLoggedIn = <%= isLoggedIn ? 'true' : 'false' %>;
+  window.currentUser = "<%= user ? user.username : '' %>"; -->
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Cozy Healthcare. All rights reserved.</p>
+    <p>Your health is our priority. Stay safe and well.</p>
+  </footer>
+
+  <div id="notification-container"></div>
+  
+  <script src="/script.js">
+    </script>
+</body>
+
+</html>
