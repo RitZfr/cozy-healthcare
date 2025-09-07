@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Healthcare - Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <i class="fas fa-heartbeat logo-icon"></i>
+      <h1>Cozy Healthcare</h1>
+    </div>
+    <div class="header-icons">
+      <button class="icon-btn" id="notification-btn"><i class="fas fa-bell"></i></button>
+      <button class="icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+      <button class="icon-btn" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="/" class="nav-item active"><i class="fas fa-home nav-icon"></i> Home</a>
+      <a href="/signup" class="nav-item"><i class="fas fa-user-plus nav-icon"></i> Signup/Login</a>
+      <a href="/health" class="nav-item"><i class="fas fa-heartbeat nav-icon"></i> Health Tracking</a>
+      <a href="/reminders" class="nav-item"><i class="fas fa-bell nav-icon"></i> Reminders</a>
+      <a href="/doctors" class="nav-item"><i class="fas fa-user-md nav-icon"></i> Doctors</a>
+      <a href="/emergency" class="nav-item"><i class="fas fa-ambulance nav-icon"></i> Emergency</a>
+      <a href="/contacts" class="nav-item"><i class="fas fa-address-book nav-icon"></i> Contacts</a>
+      <a href="/about" class="nav-item"><i class="fas fa-info-circle nav-icon"></i> About</a>
+      <% if (isLoggedIn) { %>
+         <a href="/logout" class="nav-item"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    <% } %>
+      
+    </nav>
+  </div>
+
+  <div id="overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <section class="content-section active">
+      <h2 class="section-title">Welcome to Cozy Healthcare</h2>
+      <p class="section-text">Your personalized healthcare companion designed to make managing your health a cozy
+        and peaceful experience.</p>
+
+      <h3>Why Track Your Health?</h3>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <h4>Gain Awareness</h4>
+          <p>Understand patterns in your sleep, energy, and mood. Knowledge is the first step to making
+            positive changes.</p>
+        </div>
+        <div class="benefit-card">
+          <h4>Stay Motivated</h4>
+          <p>Visualizing your progress on metrics like hydration and activity can be a powerful motivator to
+            keep going.</p>
+        </div>
+        <div class="benefit-card">
+          <h4>Manage Conditions</h4>
+          <p>Keep a reliable record of vitals like blood pressure and sugar levels to share with your
+            healthcare provider.</p>
+        </div>
+        <div class="benefit-card">
+          <h4>Build Habits</h4>
+          <p>Regularly logging your data helps turn healthy actions into second-nature habits for long-term
+            wellness.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Cozy Healthcare. All rights reserved.</p>
+    <p>Your health is our priority. Stay safe and well.</p>
+  </footer>
+  
+  <!-- window.isLoggedIn = <%= isLoggedIn ? 'true' : 'false' %>;
+  window.currentUser = "<%= user ? user.username : '' %>"; -->
+  <script src="script.js"></script>
+</body>
+</html>
+ 

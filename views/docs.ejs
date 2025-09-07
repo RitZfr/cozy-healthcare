@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Healthcare - Doctors</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <i class="fas fa-heartbeat logo-icon"></i>
+      <h1>Cozy Healthcare</h1>
+    </div>
+    <div class="header-icons">
+      <button class="icon-btn" id="notification-btn"><i class="fas fa-bell"></i></button>
+      <button class="icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+      <button class="icon-btn" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="/" class="nav-item"><i class="fas fa-home nav-icon"></i> Home</a>
+      <a href="/signup" class="nav-item"><i class="fas fa-user-plus nav-icon"></i> Signup/Login</a>
+      <a href="/health" class="nav-item"><i class="fas fa-heartbeat nav-icon"></i> Health Tracking</a>
+      <a href="/reminders" class="nav-item"><i class="fas fa-bell nav-icon"></i> Reminders</a>
+      <a href="/doctors" class="nav-item"><i class="fas fa-user-md nav-icon"></i> Doctors</a>
+      <a href="/emergency" class="nav-item"><i class="fas fa-ambulance nav-icon"></i> Emergency</a>
+      <a href="/contacts" class="nav-item"><i class="fas fa-address-book nav-icon"></i> Contacts</a>
+      <a href="/about" class="nav-item active"><i class="fas fa-info-circle nav-icon"></i> About</a>
+      <% if (isLoggedIn) { %>
+         <a href="/logout" class="nav-item"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    <% } %>
+    </nav>
+  </div>
+
+  <div id="overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <section class="content-section active">
+      <h2 class="section-title">Doctors to Consult</h2>
+      <p class="section-text">Find and connect with healthcare professionals specialized in various fields.</p>
+
+      <div class="departments-grid">
+        <div class="department-card">
+          <i class="fas fa-heart" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+          <h3>Cardiology</h3>
+          <p>Heart specialists</p>
+        </div>
+        <div class="department-card">
+          <i class="fas fa-allergies" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+          <h3>Dermatology</h3>
+          <p>Skin specialists</p>
+        </div>
+        <div class="department-card">
+          <i class="fas fa-brain" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+          <h3>Neurology</h3>
+          <p>Brain and nerve specialists</p>
+        </div>
+        <div class="department-card">
+          <i class="fas fa-bone" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+          <h3>Orthopedics</h3>
+          <p>Bone and joint specialists</p>
+        </div>
+        <div class="department-card">
+          <i class="fas fa-baby" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+          <h3>Pediatrics</h3>
+          <p>Child health specialists</p>
+        </div>
+        <div class="department-card">
+          <i class="fas fa-user-md" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+          <h3>General Physician</h3>
+          <p>Primary care doctors</p>
+        </div>
+      </div>
+
+      <div class="map-container">
+        <p>Map would show nearby hospitals and clinics here</p>
+      </div>
+
+      <div class="doctor-list">
+        <div class="doctor-card">
+          <h3 class="doctor-name">Dr. Sarah Johnson</h3>
+          <p class="doctor-specialty">Cardiologist</p>
+          <p>⭐ 4.8 (125 reviews)</p>
+          <p>123 Heart Street, Medical Center</p>
+          <button class="btn">Book Appointment</button>
+        </div>
+        <div class="doctor-card">
+          <h3 class="doctor-name">Dr. Michael Chen</h3>
+          <p class="doctor-specialty">Dermatologist</p>
+          <p>⭐ 4.7 (98 reviews)</p>
+          <p>456 Skin Avenue, Health Plaza</p>
+          <button class="btn">Book Appointment</button>
+        </div>
+        <div class="doctor-card">
+          <h3 class="doctor-name">Dr. Emily Williams</h3>
+          <p class="doctor-specialty">Pediatrician</p>
+          <p>⭐ 4.9 (156 reviews)</p>
+          <p>789 Child Care Road, Kids Hospital</p>
+          <button class="btn">Book Appointment</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Cozy Healthcare. All rights reserved.</p>
+    <p>Your health is our priority. Stay safe and well.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

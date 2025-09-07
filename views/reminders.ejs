@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Healthcare - Reminders</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <i class="fas fa-heartbeat logo-icon"></i>
+      <h1>Cozy Healthcare</h1>
+    </div>
+    <div class="header-icons">
+      <button class="icon-btn" id="notification-btn"><i class="fas fa-bell"></i></button>
+      <button class="icon-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+      <button class="icon-btn" id="sidebar-toggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="/index" class="nav-item"><i class="fas fa-home nav-icon"></i> Home</a>
+      <a href="/signup" class="nav-item"><i class="fas fa-user-plus nav-icon"></i> Signup/Login</a>
+      <a href="/health" class="nav-item"><i class="fas fa-heartbeat nav-icon"></i> Health Tracking</a>
+      <a href="/reminders" class="nav-item"><i class="fas fa-bell nav-icon"></i> Reminders</a>
+      <a href="/doctors" class="nav-item"><i class="fas fa-user-md nav-icon"></i> Doctors</a>
+      <a href="/emergency" class="nav-item"><i class="fas fa-ambulance nav-icon"></i> Emergency</a>
+      <a href="/contacts" class="nav-item"><i class="fas fa-address-book nav-icon"></i> Contacts</a>
+      <a href="/about" class="nav-item"><i class="fas fa-info-circle nav-icon"></i> About</a>
+      
+    </nav>
+  </div>
+
+  
+<div id="overlay"></div>
+  <!-- Main Content -->
+  <main class="main-content">
+    <section class="content-section active">
+      <h2 class="section-title">Reminders</h2>
+      <p class="section-text">Set reminders for medications, appointments, and health check-ups.</p>
+
+      <div class="reminder-types">
+        <div class="reminder-type">
+          <i class="fas fa-pills" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+          <h3>Medication Reminders</h3>
+          <p>Set reminders for your daily medications.</p>
+        </div>
+        <div class="reminder-type">
+          <i class="fas fa-calendar-check" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+          <h3>Appointment Alerts</h3>
+          <p>Never miss a doctor's appointment again.</p>
+        </div>
+        <div class="reminder-type">
+          <i class="fas fa-stethoscope" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+          <h3>Health Check-ups</h3>
+          <p>Regular health assessments and reminders.</p>
+        </div>
+      </div>
+
+      <div class="reminder-list">
+        <h3>Your Reminders</h3>
+        <p>No reminders set yet. Create your first reminder above.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Cozy Healthcare. All rights reserved.</p>
+    <p>Your health is our priority. Stay safe and well.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
